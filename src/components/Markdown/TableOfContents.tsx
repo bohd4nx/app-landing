@@ -56,10 +56,8 @@ const TableOfContents = ({ content }: { content: string }) => {
 
 	return (
 		<nav className="sticky top-24">
-			<p className="mb-4 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-white/30">
-				On This Page
-			</p>
-			<ul className="space-y-1 border-l-2 border-gray-100 dark:border-white/8">
+			<p className="mb-4 text-sm font-medium text-ink">On this page</p>
+			<ul className="space-y-1 border-l border-line">
 				{headings.map(({ id, text, level }) => (
 					<li key={id}>
 						<a
@@ -70,12 +68,12 @@ const TableOfContents = ({ content }: { content: string }) => {
 									.getElementById(id)
 									?.scrollIntoView({ behavior: "smooth" });
 							}}
-							className={`block border-l-2 -ml-0.5 py-1.5 text-sm transition-all duration-150 ${
+							className={`block -ml-px border-l py-1.5 text-sm transition-colors duration-150 ${
 								level === 3 ? "pl-6" : "pl-4"
 							} ${
 								activeId === id
-									? "border-violet-500 text-violet-600 dark:text-violet-400 font-semibold"
-									: "border-transparent text-body hover:text-heading hover:border-gray-300 dark:hover:border-white/20"
+									? "border-ink font-medium text-ink"
+									: "border-transparent text-ink-2 hover:text-ink"
 							}`}
 						>
 							{text}

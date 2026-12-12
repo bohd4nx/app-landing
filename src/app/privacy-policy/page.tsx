@@ -20,8 +20,8 @@ export default async function PrivacyPage() {
 	const html = String(await parseMarkdown(body));
 
 	return (
-		<main className="px-4 pb-8 pt-8 md:px-6 md:pt-12">
-			<div className="mx-auto max-w-375">
+		<main className="px-5 pb-8 pt-8 md:px-8 md:pt-12">
+			<div>
 				<Breadcrumbs items={[{ label: "Privacy Policy" }]} />
 				<MarkdownLayout
 					htmlContent={html}
