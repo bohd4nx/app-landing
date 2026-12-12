@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="public/favicon.svg" alt="App Landing" width="96" height="96">
+<img src="public/logo.svg" alt="App Landing" width="96" height="96">
 
 # app-landing
 
-[![Stars](https://img.shields.io/github/stars/bohd4nx/app-landing?style=flat&color=7c3aed&label=Stars)](https://github.com/bohd4nx/app-landing/stargazers)
-[![Forks](https://img.shields.io/github/forks/bohd4nx/app-landing?style=flat&color=7c3aed&label=Forks)](https://github.com/bohd4nx/app-landing/forks)
-[![License](https://img.shields.io/github/license/bohd4nx/app-landing?style=flat&color=7c3aed)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/bohd4nx/app-landing?style=flat&color=2f4bd8&label=Stars)](https://github.com/bohd4nx/app-landing/stargazers)
+[![Forks](https://img.shields.io/github/forks/bohd4nx/app-landing?style=flat&color=2f4bd8&label=Forks)](https://github.com/bohd4nx/app-landing/forks)
+[![License](https://img.shields.io/github/license/bohd4nx/app-landing?style=flat&color=2f4bd8)](LICENSE)
 
 100% vibe-coded mobile app landing page template — built with Next.js, React, and Tailwind CSS. Drop in your app's content, deploy, done.
 
@@ -18,14 +18,14 @@
 
 ## Features
 
-- Hero section with App Store & Google Play buttons, rating, version, and OS info
-- Screenshot gallery with always-visible violet scrollbar
+- Split hero with App Store & Google Play buttons, rating, a spec line, and a cropped phone screenshot
+- Swipeable screenshot gallery with arrows and a fullscreen lightbox
 - Pricing tiers (Free / Pro / Teams) with highlighted card
-- Feature cards, customer reviews with star ratings, and FAQ accordion
-- 4-column desktop footer with Legal, Product, and Follow Us sections
-- Light / Dark / System theme toggle with localStorage persistence
+- Features, customer reviews with star ratings, and a collapsible FAQ
+- Responsive footer with Product, Legal, and Follow Us sections
+- Follows the system theme by default; a button switches light / dark and remembers the choice
 - Privacy Policy and Terms of Service pages rendered from Markdown
-- Dot grid background via CSS `body::before` pseudo-element
+- Full icon set (SVG, ICO, Apple touch, Android, maskable), web manifest, and a social preview image
 - Static export (`output: 'export'`) — deploy anywhere, no server needed
 - App Store metadata auto-fetch at build time (optional)
 
@@ -69,19 +69,27 @@ export const site = {
 }
 ```
 
-| Key                         | Description                                                   |
-| --------------------------- | ------------------------------------------------------------- |
-| `site.name`                 | App name shown in header, footer, and tab title               |
-| `site.logo`                 | Path to app icon (used everywhere, SVG recommended)           |
-| `site.storeLinks`           | Apple and Google Play deep links                              |
-| `site.social`               | Social icons in footer — supports any `react-icons` icon      |
-| `storeConfig.fetchRealData` | Set to `true` to pull live data from App Store at build time  |
-| `storeConfig.appStoreAppId` | Numeric App Store ID (from the app URL)                       |
-| `features`                  | Feature cards array — title, description, icon                |
-| `screenshots`               | Array of image paths in `/public/assets/screenshots/`         |
-| `pricingTiers`              | Pricing cards — add `highlighted: true` for the featured tier |
-| `reviews`                   | Customer testimonials with author and star rating             |
-| `faqs`                      | FAQ items — question and answer                               |
+| Key                         | Description                                                                 |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `site.name`                 | App name shown in header, footer, and tab title                             |
+| `site.logo`                 | Path to app icon shown on the page (SVG recommended)                        |
+| `site.storeLinks`           | Apple and Google Play deep links                                            |
+| `site.social`               | Social icons in footer — supports any `react-icons` icon                    |
+| `storeConfig.fetchRealData` | Set to `true` to pull live data from App Store at build time                |
+| `storeConfig.appStoreAppId` | Numeric App Store ID (from the app URL)                                     |
+| `features`                  | Feature cards array — title, description, icon                              |
+| `screenshots`               | Image paths, 9:19.5 ratio. The first is the hero, the rest fill the gallery |
+| `pricingTiers`              | Pricing cards — add `highlighted: true` for the featured tier               |
+| `reviews`                   | Customer testimonials with author and star rating                           |
+| `faqs`                      | FAQ items — question and answer                                             |
+
+---
+
+## Branding
+
+- **Accent color:** change `--accent` and `--accent-fg` (light and dark) in `src/app/globals.css`
+- **Icons:** replace `public/logo.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, and `og.png`
+- **Fonts:** Geist Sans and Geist Mono via the `geist` package
 
 ---
 
