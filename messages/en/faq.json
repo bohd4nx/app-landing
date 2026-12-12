@@ -1,0 +1,29 @@
+{
+	"title": "Common questions",
+	"items": [
+		{
+			"question": "Is the app free to download?",
+			"answer": "Yes, on the App Store and Google Play. Pro adds advanced features."
+		},
+		{
+			"question": "Which platforms are supported?",
+			"answer": "iOS {ios}+ and Android {android}+. A web version is coming soon."
+		},
+		{
+			"question": "Can I use the app offline?",
+			"answer": "Core features work fully offline. Your data syncs automatically when you reconnect to the internet."
+		},
+		{
+			"question": "How do I restore my purchases?",
+			"answer": "Open the app, go to Settings → Subscription, and tap Restore Purchases. Make sure you're signed in with the same account used for the original purchase."
+		},
+		{
+			"question": "Is my data private and secure?",
+			"answer": "Yes. Your data is encrypted in transit and at rest. We never sell or share your personal information with third parties. See our Privacy Policy for full details."
+		},
+		{
+			"question": "How do I reach support?",
+			"answer": "Tap Help in the app settings or email us at {email}. We respond within 24 hours on business days."
+		}
+	]
+}

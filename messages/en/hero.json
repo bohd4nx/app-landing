@@ -1,0 +1,11 @@
+{
+	"iconAlt": "{name} icon",
+	"screenshotAlt": "{name} screenshot",
+	"rating": "{score} · {count} ratings",
+	"age": "Age {age}",
+	"spec": {
+		"version": "v{version}",
+		"os": "iOS {os}+",
+		"updated": "Updated {date}"
+	}
+}

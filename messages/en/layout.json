@@ -1,0 +1,39 @@
+{
+	"skipLink": "Skip to content",
+	"nav": {
+		"features": "Features",
+		"screenshots": "Screenshots",
+		"pricing": "Pricing",
+		"reviews": "Reviews",
+		"faq": "FAQ"
+	},
+	"footer": {
+		"logoAlt": "{name} logo",
+		"product": "Product",
+		"legal": "Legal",
+		"follow": "Follow us",
+		"privacy": "Privacy Policy",
+		"terms": "Terms of Service",
+		"rights": "© {year} {name}. All rights reserved."
+	},
+	"breadcrumbs": {
+		"label": "Breadcrumb",
+		"home": "Home"
+	},
+	"theme": {
+		"toLight": "Switch to light theme",
+		"toDark": "Switch to dark theme"
+	},
+	"backToTop": "Back to top",
+	"notFound": {
+		"code": "404",
+		"title": "Page not found",
+		"body": "This page doesn't exist or the link is broken.",
+		"back": "Back to home"
+	},
+	"error": {
+		"title": "Something went wrong",
+		"body": "The page failed to load.",
+		"retry": "Try again"
+	}
+}

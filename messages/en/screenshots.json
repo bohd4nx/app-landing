@@ -1,0 +1,13 @@
+{
+	"title": "See it in use",
+	"previous": "Previous screenshots",
+	"next": "Next screenshots",
+	"open": "Open screenshot {n}",
+	"alt": "Screenshot {n}",
+	"lightbox": {
+		"close": "Close",
+		"previous": "Previous image",
+		"next": "Next image",
+		"goTo": "Go to image {n}"
+	}
+}

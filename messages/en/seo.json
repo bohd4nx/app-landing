@@ -1,0 +1,8 @@
+{
+	"title": "{site} | {tagline}",
+	"titleTemplate": "%s | {site}",
+	"notFound": {
+		"title": "Page not found",
+		"description": "This page doesn't exist or has been moved."
+	}
+}

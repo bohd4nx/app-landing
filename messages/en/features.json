@@ -1,0 +1,35 @@
+{
+	"title": "What's inside",
+	"items": [
+		{
+			"title": "Main feature",
+			"description": "Describe your main feature here and what makes it different",
+			"icon": "FiStar"
+		},
+		{
+			"title": "Fast on any device",
+			"description": "Built for speed, including on older devices",
+			"icon": "FiZap"
+		},
+		{
+			"title": "Works offline",
+			"description": "Your data stays available offline and syncs when you reconnect",
+			"icon": "FiBox"
+		},
+		{
+			"title": "Private by default",
+			"description": "Your data is encrypted in transit and at rest. We never sell it.",
+			"icon": "FiShield"
+		},
+		{
+			"title": "Sync across devices",
+			"description": "A change on one device shows up on the rest",
+			"icon": "FiCloud"
+		},
+		{
+			"title": "Customizable",
+			"description": "Settings that fit the way you work",
+			"icon": "FiSliders"
+		}
+	]
+}

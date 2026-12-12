@@ -1,0 +1,14 @@
+{
+	"onThisPage": "On this page",
+	"lastUpdated": "Last updated {date}",
+	"privacy": {
+		"title": "Privacy Policy",
+		"updated": "2025-02-01",
+		"description": "How {site} collects, uses and protects your personal information."
+	},
+	"terms": {
+		"title": "Terms of Service",
+		"updated": "2025-02-01",
+		"description": "The terms and conditions for using {site}."
+	}
+}

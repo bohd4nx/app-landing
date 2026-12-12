@@ -1,0 +1,13 @@
+{
+	"ratingStars": "{score} out of {max} stars",
+	"stores": {
+		"appStore": {
+			"eyebrow": "Download on the",
+			"name": "App Store"
+		},
+		"googlePlay": {
+			"eyebrow": "Get it on",
+			"name": "Google Play"
+		}
+	}
+}

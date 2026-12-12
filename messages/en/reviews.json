@@ -1,0 +1,25 @@
+{
+	"title": "What people say",
+	"items": [
+		{
+			"author": "Sarah K.",
+			"rating": 5,
+			"text": "Sync between my phone and tablet has been reliable so far. I stopped checking whether things made it across."
+		},
+		{
+			"author": "James M.",
+			"rating": 5,
+			"text": "I moved over from a spreadsheet and haven't opened it since. Setup took about ten minutes."
+		},
+		{
+			"author": "Elena T.",
+			"rating": 4,
+			"text": "Works offline without fuss. I'd like more home screen widgets, but that's my only complaint."
+		},
+		{
+			"author": "Michael R.",
+			"rating": 5,
+			"text": "I wrote to support on a Sunday and had an answer within a few hours."
+		}
+	]
+}

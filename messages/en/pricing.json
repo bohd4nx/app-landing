@@ -1,0 +1,52 @@
+{
+	"title": "Free to start, Pro when you need more",
+	"items": [
+		{
+			"name": "Free",
+			"price": "$0",
+			"period": "/month",
+			"description": "For trying the app. No credit card required.",
+			"features": [
+				"Core app features",
+				"Up to 3 projects",
+				"Basic analytics dashboard",
+				"Community support"
+			],
+			"cta": "Get the app",
+			"ctaHref": "#"
+		},
+		{
+			"name": "Pro",
+			"price": "$4.99",
+			"period": "/month",
+			"description": "Every feature, no limits",
+			"features": [
+				"Everything in Free",
+				"Unlimited projects",
+				"Advanced analytics",
+				"Priority support",
+				"Cloud sync & backup",
+				"Early access to new features"
+			],
+			"cta": "Get Pro",
+			"ctaHref": "#",
+			"highlighted": true,
+			"badge": "Most popular"
+		},
+		{
+			"name": "Teams",
+			"price": "Custom",
+			"description": "For organizations that need admin controls, SSO and dedicated support",
+			"features": [
+				"Everything in Pro",
+				"Team collaboration tools",
+				"Admin dashboard",
+				"SSO & access controls",
+				"Dedicated account manager",
+				"Custom integrations & API"
+			],
+			"cta": "Contact us",
+			"ctaHref": "mailto:{email}"
+		}
+	]
+}
