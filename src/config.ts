@@ -18,7 +18,7 @@ export const site = {
 	url: "https://your-domain.com",
 	description:
 		"Here you can write a brief description of your application. Tell users about its main features and benefits in 1-2 sentences.",
-	logo: "/favicon.svg",
+	logo: "/logo.svg",
 	keywords: ["mobile app", "landing page", "nextjs", "react", "typescript"],
 	storeLinks: {
 		apple: "#",
@@ -41,50 +41,50 @@ export const site = {
 
 export const features: Feature[] = [
 	{
-		title: "Main Feature",
-		description: "Describe your main feature here. What makes it special?",
+		title: "Main feature",
+		description: "Describe your main feature here and what makes it different",
 		icon: "FiStar",
 	},
 	{
-		title: "Lightning Fast",
-		description:
-			"Optimized for speed so everything feels instant, even on older devices.",
+		title: "Fast on any device",
+		description: "Built for speed, including on older devices",
 		icon: "FiZap",
 	},
 	{
-		title: "Offline Mode",
-		description: "All your data is available offline. No internet? No problem.",
+		title: "Works offline",
+		description:
+			"Your data stays available offline and syncs when you reconnect",
 		icon: "FiBox",
 	},
 	{
-		title: "Private & Secure",
+		title: "Private by default",
 		description:
 			"End-to-end encryption keeps your data safe. We never sell your info.",
 		icon: "FiShield",
 	},
 	{
-		title: "Cloud Sync",
-		description:
-			"Stay in sync across all your devices. Changes appear everywhere instantly.",
+		title: "Sync across devices",
+		description: "A change on one device shows up on the rest",
 		icon: "FiCloud",
 	},
 	{
-		title: "Fully Customizable",
-		description:
-			"Tailor the experience to your workflow with powerful settings.",
+		title: "Customizable",
+		description: "Settings that fit the way you work",
 		icon: "FiSliders",
 	},
 ];
 
 export const screenshots: string[] = [
-	"/assets/screenshots/1.png",
-	"/assets/screenshots/1.png",
-	"/assets/screenshots/1.png",
-	"/assets/screenshots/1.png",
-	"/assets/screenshots/1.png",
-	"/assets/screenshots/1.png",
-	"/assets/screenshots/1.png",
-	"/assets/screenshots/1.png",
+	"/assets/screenshots/1.webp",
+	"/assets/screenshots/2.webp",
+	"/assets/screenshots/3.webp",
+	"/assets/screenshots/4.webp",
+	"/assets/screenshots/5.webp",
+	"/assets/screenshots/6.webp",
+	"/assets/screenshots/7.webp",
+	"/assets/screenshots/8.webp",
+	"/assets/screenshots/9.webp",
+	"/assets/screenshots/10.webp",
 ];
 
 export const pricingTiers: PricingTier[] = [
@@ -100,15 +100,14 @@ export const pricingTiers: PricingTier[] = [
 			"Community support",
 			"iOS & Android",
 		],
-		cta: "Download Free",
+		cta: "Get the app",
 		ctaHref: "#",
 	},
 	{
 		name: "Pro",
 		price: "$4.99",
 		period: "/month",
-		description:
-			"The full experience. Unlock every feature and remove all limits.",
+		description: "Every feature, no limits",
 		features: [
 			"Everything in Free",
 			"Unlimited projects",
@@ -117,16 +116,16 @@ export const pricingTiers: PricingTier[] = [
 			"Cloud sync & backup",
 			"Early access to new features",
 		],
-		cta: "Start Free Trial",
+		cta: "Try Pro free",
 		ctaHref: "#",
 		highlighted: true,
-		badge: "Most Popular",
+		badge: "Most popular",
 	},
 	{
 		name: "Teams",
 		price: "Custom",
 		description:
-			"For organizations that need advanced controls, SSO, and dedicated support.",
+			"For organizations that need admin controls, SSO and dedicated support",
 		features: [
 			"Everything in Pro",
 			"Team collaboration tools",
@@ -135,7 +134,7 @@ export const pricingTiers: PricingTier[] = [
 			"Dedicated account manager",
 			"Custom integrations & API",
 		],
-		cta: "Contact Sales",
+		cta: "Contact us",
 		ctaHref: "mailto:hello@example.com",
 	},
 ];
@@ -144,12 +143,12 @@ export const reviews: Review[] = [
 	{
 		author: "Sarah K.",
 		rating: 5,
-		text: "This app has completely transformed how I manage my daily tasks. The interface is intuitive and the performance is outstanding!",
+		text: "This app has completely transformed how I manage my daily tasks. The interface is intuitive and it runs smoothly.",
 	},
 	{
 		author: "James M.",
 		rating: 5,
-		text: "I've tried dozens of similar apps, but this one stands out with its unique features and reliability. Highly recommended!",
+		text: "I've tried dozens of similar apps, and this one stands out for its reliability. Highly recommended.",
 	},
 	{
 		author: "Elena T.",
@@ -159,7 +158,7 @@ export const reviews: Review[] = [
 	{
 		author: "Michael R.",
 		rating: 5,
-		text: "Customer support is exceptional. Had an issue and they resolved it within hours. The app itself is fantastic too!",
+		text: "Support is quick. I had an issue and it was resolved within hours. The app itself is great too.",
 	},
 ];
 
@@ -167,7 +166,7 @@ export const faqs: FAQItem[] = [
 	{
 		question: "Is the app free to download?",
 		answer:
-			"Yes! The app is free to download on both the App Store and Google Play. A Pro plan is available for users who want access to advanced features.",
+			"Yes. The app is free to download on both the App Store and Google Play. A Pro plan is available for users who want access to advanced features.",
 	},
 	{
 		question: "Which platforms are supported?",
@@ -187,7 +186,7 @@ export const faqs: FAQItem[] = [
 	{
 		question: "Is my data private and secure?",
 		answer:
-			"Absolutely. Your data is encrypted in transit and at rest. We never sell or share your personal information with third parties. See our Privacy Policy for full details.",
+			"Yes. Your data is encrypted in transit and at rest. We never sell or share your personal information with third parties. See our Privacy Policy for full details.",
 	},
 	{
 		question: "How do I reach support?",
