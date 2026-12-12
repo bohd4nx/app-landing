@@ -26,8 +26,7 @@ interface LightboxProps {
 	onSelect: (index: number) => void;
 }
 
-const navButtonClass =
-	"button-base absolute z-10 rounded-full border-gray-200/50 bg-white/80 p-3 text-heading shadow-lg backdrop-blur-sm transition-colors hover:bg-white/90 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80";
+const navButtonClass = "control absolute z-10 rounded-full p-3";
 
 const Controls = ({ onClose, onPrevious, onNext }: ControlsProps) => (
 	<>
@@ -38,8 +37,6 @@ const Controls = ({ onClose, onPrevious, onNext }: ControlsProps) => (
 			initial={{ opacity: 0, scale: 0.8 }}
 			animate={{ opacity: 1, scale: 1 }}
 			exit={{ opacity: 0, scale: 0.8 }}
-			whileHover={{ scale: 1.1, rotate: 90 }}
-			whileTap={{ scale: 0.9 }}
 			transition={{ duration: 0.2 }}
 			className={`${navButtonClass} right-4 top-4`}
 		>
@@ -56,8 +53,6 @@ const Controls = ({ onClose, onPrevious, onNext }: ControlsProps) => (
 			initial={{ opacity: 0, x: -20 }}
 			animate={{ opacity: 1, x: 0 }}
 			exit={{ opacity: 0, x: -20 }}
-			whileHover={{ scale: 1.15, x: -5 }}
-			whileTap={{ scale: 0.9 }}
 			transition={{ duration: 0.2 }}
 			className={`${navButtonClass} left-4 top-1/2 -translate-y-1/2`}
 		>
@@ -74,8 +69,6 @@ const Controls = ({ onClose, onPrevious, onNext }: ControlsProps) => (
 			initial={{ opacity: 0, x: 20 }}
 			animate={{ opacity: 1, x: 0 }}
 			exit={{ opacity: 0, x: 20 }}
-			whileHover={{ scale: 1.15, x: 5 }}
-			whileTap={{ scale: 0.9 }}
 			transition={{ duration: 0.2 }}
 			className={`${navButtonClass} right-4 top-1/2 -translate-y-1/2`}
 		>
@@ -104,13 +97,9 @@ const Dots = ({ count, currentIndex, onSelect }: DotsProps) => (
 				}}
 				initial={{ scale: 0 }}
 				animate={{ scale: 1 }}
-				whileHover={{ scale: 1.5 }}
-				whileTap={{ scale: 0.8 }}
 				transition={{ duration: 0.2, ease: "easeInOut" }}
 				className={`h-2 w-2 rounded-full transition-colors ${
-					index === currentIndex
-						? "bg-gray-800 dark:bg-white"
-						: "bg-gray-500 hover:bg-gray-700 dark:bg-white/60 dark:hover:bg-white/80"
+					index === currentIndex ? "bg-ink" : "bg-ink-3 hover:bg-ink-2"
 				}`}
 			/>
 		))}
@@ -172,7 +161,7 @@ const Lightbox = ({
 					exit={{ opacity: 0 }}
 					transition={{ duration: 0.2 }}
 					onClick={onClose}
-					className="fixed inset-0 z-50 flex items-center justify-center bg-white/70 backdrop-blur-md dark:bg-black/70"
+					className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90"
 				>
 					<Controls
 						onClose={onClose}
@@ -192,7 +181,7 @@ const Lightbox = ({
 							src={images[currentIndex]}
 							alt={`Screenshot ${currentIndex + 1}`}
 							onClick={(e) => e.stopPropagation()}
-							className="max-h-[95vh] max-w-[95vw] rounded-xl object-contain shadow-2xl md:max-h-[90vh] md:max-w-[85vw]"
+							className="max-h-[95vh] max-w-[95vw] rounded-card object-contain md:max-h-[90vh] md:max-w-[85vw]"
 						/>
 					</AnimatePresence>
 

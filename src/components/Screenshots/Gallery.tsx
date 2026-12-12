@@ -1,56 +1,93 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { memo } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import Section from "@/components/Section";
 import type { GalleryProps } from "@/types";
 
-const Gallery = ({ images, onOpen }: GalleryProps) => (
-	<div>
-		<div className="mb-10 flex flex-col items-center gap-4 text-center">
-			<motion.span
-				initial={{ opacity: 0, y: 16 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				viewport={{ once: true }}
-				transition={{ duration: 0.4 }}
-				className="section-label"
-			>
-				Screenshots
-			</motion.span>
-			<motion.h2
-				initial={{ opacity: 0, y: 20 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				viewport={{ once: true }}
-				transition={{ duration: 0.4, delay: 0.05 }}
-				className="section-heading"
-			>
-				See it <span className="accent">in action.</span>
-			</motion.h2>
-		</div>
+const arrowClass =
+	"control flex h-10 w-10 items-center justify-center disabled:pointer-events-none disabled:opacity-40";
 
-		<div
-			className="screenshots-scrollbar overflow-x-scroll overflow-y-visible py-6 scrollbar-gutter-stable"
-			style={{ WebkitOverflowScrolling: "touch" }}
-		>
-			<div className="flex gap-4">
-				{images.map((src, index) => (
+const Gallery = ({ images, onOpen }: GalleryProps) => {
+	const scroller = useRef<HTMLDivElement>(null);
+	const [edge, setEdge] = useState({ start: true, end: false });
+
+	const update = useCallback(() => {
+		const el = scroller.current;
+		if (!el) return;
+		setEdge({
+			start: el.scrollLeft <= 4,
+			end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+		});
+	}, []);
+
+	useEffect(() => {
+		update();
+		window.addEventListener("resize", update);
+		return () => window.removeEventListener("resize", update);
+	}, [update]);
+
+	const scrollBy = (dir: 1 | -1) => {
+		const el = scroller.current;
+		if (el)
+			el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+	};
+
+	return (
+		<Section
+			id="screenshots"
+			title="See it in use"
+			wide
+			action={
+				<div className="hidden gap-2 sm:flex">
 					<button
-						// biome-ignore lint/suspicious/noArrayIndexKey: screenshot list has no stable id
-						key={index}
 						type="button"
-						onClick={() => onOpen(index)}
-						className="group relative shrink-0 focus:outline-none"
+						aria-label="Previous screenshots"
+						disabled={edge.start}
+						onClick={() => scrollBy(-1)}
+						className={arrowClass}
 					>
-						<img
-							src={src}
-							alt={`Screenshot ${index + 1}`}
-							loading={index < 3 ? "eager" : "lazy"}
-							className="aspect-9/16 w-52 rounded-2xl border border-gray-200 object-cover shadow-xl transition-all duration-300 will-change-transform group-hover:-translate-y-1.5 group-hover:scale-[1.02] group-hover:shadow-2xl dark:border-white/10 md:w-64"
-						/>
+						<FiChevronLeft size={18} strokeWidth={1.5} />
 					</button>
-				))}
+					<button
+						type="button"
+						aria-label="Next screenshots"
+						disabled={edge.end}
+						onClick={() => scrollBy(1)}
+						className={arrowClass}
+					>
+						<FiChevronRight size={18} strokeWidth={1.5} />
+					</button>
+				</div>
+			}
+		>
+			<div
+				ref={scroller}
+				onScroll={update}
+				className="scroll-thin -mx-5 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 pb-4 md:-mx-8 md:scroll-px-8 md:px-8"
+			>
+				<div className="flex gap-4">
+					{images.map((src, index) => (
+						<button
+							// biome-ignore lint/suspicious/noArrayIndexKey: screenshot list has no stable id
+							key={index}
+							type="button"
+							onClick={() => onOpen(index)}
+							aria-label={`Open screenshot ${index + 1}`}
+							className="shrink-0 snap-start rounded-card transition-opacity duration-150 hover:opacity-85"
+						>
+							<img
+								src={src}
+								alt={`Screenshot ${index + 1}`}
+								loading={index < 3 ? "eager" : "lazy"}
+								className="aspect-[9/19.5] w-44 rounded-card border border-line object-cover md:w-52"
+							/>
+						</button>
+					))}
+				</div>
 			</div>
-		</div>
-	</div>
-);
+		</Section>
+	);
+};
 
 export default memo(Gallery);

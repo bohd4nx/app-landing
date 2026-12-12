@@ -30,8 +30,10 @@ export default async function HomePage() {
 		screenshots: storeData.screenshots ?? screenshots,
 	};
 
+	const [heroScreenshot, ...gallery] = app.screenshots;
+
 	return (
-		<main className="container mx-auto px-3 md:px-6">
+		<main className="px-5 md:px-8">
 			<AppHero
 				title={app.name}
 				description={app.description}
@@ -42,22 +44,13 @@ export default async function HomePage() {
 				version={app.version}
 				minimumOS={app.minimumOS}
 				releaseDate={app.releaseDate}
+				screenshot={heroScreenshot}
 			/>
-			<section id="screenshots" className="mb-16 scroll-mt-8 md:mb-24">
-				<Screenshots images={app.screenshots} />
-			</section>
-			<section id="features" className="mb-16 scroll-mt-8 md:mb-24">
-				<Features items={features} />
-			</section>
-			<section id="pricing" className="mb-16 scroll-mt-8 md:mb-24">
-				<Pricing tiers={pricingTiers} />
-			</section>
-			<section id="reviews" className="mb-16 scroll-mt-8 md:mb-24">
-				<Reviews items={reviews} />
-			</section>
-			<section id="faq" className="mb-16 scroll-mt-8 md:mb-24">
-				<FAQ items={faqs} />
-			</section>
+			<Screenshots images={gallery} />
+			<Features items={features} />
+			<Pricing tiers={pricingTiers} />
+			<Reviews items={reviews} />
+			<FAQ items={faqs} />
 		</main>
 	);
 }
