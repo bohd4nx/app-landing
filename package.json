@@ -5,7 +5,7 @@
 	"description": "100% vibe-coded mobile app landing page template — built with Next.js, React, and Tailwind CSS. Drop in your app's content, deploy, done.",
 	"author": "Bohdan <https://bohd4n.dev>",
 	"license": "MIT",
-	"packageManager": "pnpm@12.18.0+sha512.nXiC1dyCFH7PxOBiqjSDTgrQKWcQoYN6ERWuASEn02txCeMhrBWYod0KZVl2gbHpmRfhLtDXSerpEYeUM2O+sw==",
+	"packageManager": "pnpm@12.29.0",
 	"engines": {
 		"node": ">=24.0.0"
 	},
@@ -18,21 +18,22 @@
 	},
 	"dependencies": {
 		"@tailwindcss/typography": "^0.5.20",
-		"framer-motion": "^14.10.1",
-		"marked": "^18.1.3",
-		"next": "^16.4.5",
+		"framer-motion": "^15.0.2",
+		"geist": "^1.10.0",
+		"marked": "^18.4.1",
+		"next": "^16.5.1",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-icons": "^5.7.0",
 		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.6",
+		"@biomejs/biome": "2.6.10",
 		"@tailwindcss/postcss": "^4.3.5",
-		"@types/node": "^26.6.6",
-		"@types/react": "^19.3.0",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
-		"postcss": "^8.5.32",
+		"postcss": "^8.5.34",
 		"typescript": "7.0.2"
 	}
 }
