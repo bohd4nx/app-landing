@@ -32,10 +32,21 @@ export const metadata: Metadata = {
 		description: site.description,
 		images: ["/og.png"],
 	},
+	manifest: "/manifest.json",
 	icons: {
-		icon: { url: "/favicon.svg", type: "image/svg+xml" },
-		apple: "/favicon.svg",
+		icon: [
+			{ url: "/favicon.svg", type: "image/svg+xml" },
+			{ url: "/favicon.ico", sizes: "48x48" },
+			{ url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+		],
+		apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
 	},
+	appleWebApp: {
+		capable: true,
+		title: site.name,
+		statusBarStyle: "default",
+	},
+	formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {

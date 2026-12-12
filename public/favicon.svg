@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="App logo">
   <title>App logo</title>
-  <rect width="32" height="32" rx="8" fill="#6d28d9"/>
-  <circle cx="8" cy="8" r="1.5" fill="white" fill-opacity="0.9"/>
-  <circle cx="16" cy="8" r="1.5" fill="white" fill-opacity="0.9"/>
-  <circle cx="24" cy="8" r="1.5" fill="white" fill-opacity="0.9"/>
-  <circle cx="8" cy="16" r="1.5" fill="white" fill-opacity="0.9"/>
-  <circle cx="16" cy="16" r="2.5" fill="white"/>
-  <circle cx="24" cy="16" r="1.5" fill="white" fill-opacity="0.9"/>
-  <circle cx="8" cy="24" r="1.5" fill="white" fill-opacity="0.9"/>
-  <circle cx="16" cy="24" r="1.5" fill="white" fill-opacity="0.9"/>
-  <circle cx="24" cy="24" r="1.5" fill="white" fill-opacity="0.9"/>
+  <style>
+    .bg { fill: #2f4bd8; }
+    .fg { fill: #fff; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #8da2ff; }
+      .fg { fill: #0b1130; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="8"/>
+  <rect class="fg" x="7" y="7" width="14" height="14" rx="4" fill-opacity="0.45"/>
+  <rect class="fg" x="11" y="11" width="14" height="14" rx="4"/>
 </svg>

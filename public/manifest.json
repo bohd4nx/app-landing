@@ -4,13 +4,31 @@
 	"description": "Here you can write a brief description of your application. Tell users about its main features and benefits in 1-2 sentences.",
 	"start_url": "/",
 	"display": "standalone",
-	"background_color": "#ffffff",
-	"theme_color": "#6d28d9",
+	"background_color": "#f7f6f3",
+	"theme_color": "#f7f6f3",
 	"orientation": "portrait-primary",
 	"scope": "/",
 	"lang": "en",
 	"categories": ["productivity", "utilities"],
 	"icons": [
+		{
+			"src": "/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/icon-maskable-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		},
 		{
 			"src": "/favicon.svg",
 			"sizes": "any",
