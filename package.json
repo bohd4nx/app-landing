@@ -2,7 +2,7 @@
 	"name": "app-landing",
 	"version": "2026.3.0",
 	"private": true,
-	"description": "100% vibe-coded mobile app landing page template — built with Next.js, React, and Tailwind CSS. Drop in your app's content, deploy, done.",
+	"description": "Landing page template for a mobile app. Next.js, Tailwind CSS.",
 	"author": "Bohdan <https://bohd4n.dev>",
 	"license": "MIT",
 	"packageManager": "pnpm@12.29.0",
@@ -14,7 +14,8 @@
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
-		"lint": "biome check --write ."
+		"lint": "biome check --write .",
+		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
 		"@tailwindcss/typography": "^0.5.20",
@@ -22,9 +23,11 @@
 		"geist": "^1.10.0",
 		"marked": "^18.4.1",
 		"next": "^16.5.1",
+		"next-intl": "^4.17.2",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-icons": "^5.7.0",
+		"server-only": "^0.0.1",
 		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
@@ -34,6 +37,7 @@
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"postcss": "^8.5.34",
+		"sharp": "^0.35.6",
 		"typescript": "7.0.2"
 	}
 }
