@@ -1,6 +1,9 @@
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 import BackToTop from "@/components/BackToTop";
 import Footer from "@/components/Footer";
+import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/config";
 import "./globals.css";
 
@@ -39,21 +42,17 @@ export const viewport: Viewport = {
 	width: "device-width",
 	initialScale: 1,
 	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#f9fafb" },
-		{ media: "(prefers-color-scheme: dark)", color: "#060606" },
+		{ media: "(prefers-color-scheme: light)", color: "#f7f6f3" },
+		{ media: "(prefers-color-scheme: dark)", color: "#121211" },
 	],
 };
 
 const themeScript = `(function(){
-  var t=localStorage.getItem('theme')||'system';
+  var t=localStorage.getItem('theme');
+  var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme:dark)').matches);
   var r=document.documentElement;
   r.classList.remove('light','dark');
-  if(t==='system'){
-    r.classList.add(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-  }else{
-    r.classList.add(t);
-  }
-  if(!localStorage.getItem('theme'))localStorage.setItem('theme','system');
+  r.classList.add(d?'dark':'light');
 })();`;
 
 export default function RootLayout({
@@ -62,12 +61,19 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" suppressHydrationWarning>
+		<html
+			lang="en"
+			className={`${GeistSans.variable} ${GeistMono.variable}`}
+			suppressHydrationWarning
+		>
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
-			<body className="bg-gray-50 text-gray-900 dark:bg-[#060606] dark:text-white">
-				<div className="mx-auto max-w-375">
+			<body>
+				<div className="relative mx-auto max-w-[1440px]">
+					<div className="absolute right-5 top-5 z-10 md:right-8 md:top-6">
+						<ThemeToggle />
+					</div>
 					{children}
 					<Footer name={site.name} logo={site.logo} />
 				</div>

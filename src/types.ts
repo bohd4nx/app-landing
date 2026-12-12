@@ -8,6 +8,7 @@ export interface AppHeroProps {
 	version?: string;
 	minimumOS?: string;
 	releaseDate?: string;
+	screenshot?: string;
 }
 
 export interface Feature {
@@ -70,6 +71,15 @@ export type ThemeMode = "light" | "dark" | "system";
 
 export interface StoreButtonsProps {
 	storeLinks: { apple: string; google: string };
+	compact?: boolean;
+}
+
+export interface SectionProps {
+	id: string;
+	title: string;
+	wide?: boolean;
+	action?: React.ReactNode;
+	children: React.ReactNode;
 }
 
 export interface AppInfoProps {
@@ -98,7 +108,6 @@ export interface FeaturesProps {
 
 export interface FeatureCardProps {
 	feature: Feature;
-	index: number;
 }
 
 export interface ReviewsProps {
@@ -107,7 +116,6 @@ export interface ReviewsProps {
 
 export interface ReviewCardProps {
 	review: Review;
-	index: number;
 }
 
 export interface FAQProps {
@@ -116,7 +124,6 @@ export interface FAQProps {
 
 export interface FAQCardProps {
 	item: FAQItem;
-	index: number;
 }
 
 export interface PricingProps {
@@ -125,7 +132,6 @@ export interface PricingProps {
 
 export interface TierCardProps {
 	tier: PricingTier;
-	index: number;
 }
 
 export interface SocialLinksProps {
