@@ -1,7 +1,3 @@
-# Terms of Service
-
-**Last updated: February 1, 2025**
-
 ## Acceptance of Terms
 
 By downloading or using this app, you agree to these Terms of Service. If you disagree, please uninstall the app.
@@ -38,4 +34,4 @@ We may update these Terms occasionally. Continued use of the app after changes c
 
 ## Contact
 
-Questions? Email us at **support@example.com**.
+Questions? Email us at **{email}**.

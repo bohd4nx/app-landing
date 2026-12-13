@@ -1,10 +1,6 @@
-# Privacy Policy
-
-**Last updated: February 1, 2025**
-
 ## Introduction
 
-Your privacy matters to us. This Privacy Policy explains how we collect, use, and protect your information when you use our app.
+This policy explains what {name} collects, why, and how it is protected.
 
 ## Information We Collect
 
@@ -24,12 +20,12 @@ We do **not** sell, rent, or share your personal information with third parties.
 
 ## Data Security
 
-Your data is encrypted in transit (TLS) and at rest. We follow industry-standard security practices to protect your information.
+Your data is encrypted in transit (TLS) and at rest.
 
 ## Your Rights
 
-You may request to access, correct, or delete your personal data at any time by contacting us at support@example.com.
+You may request to access, correct, or delete your personal data at any time by contacting us at {email}.
 
 ## Contact
 
-Questions? Email us at **support@example.com**.
+Questions? Email us at **{email}**.
