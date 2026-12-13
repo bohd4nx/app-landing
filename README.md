@@ -1,107 +1,111 @@
 <div align="center">
 
-<img src="public/logo.svg" alt="App Landing" width="96" height="96">
+<img src="public/logo.svg" alt="" width="72" height="72">
 
 # app-landing
+
+Landing page template for a mobile app. Next.js, Tailwind CSS, static export.
 
 [![Stars](https://img.shields.io/github/stars/bohd4nx/app-landing?style=flat&color=2f4bd8&label=Stars)](https://github.com/bohd4nx/app-landing/stargazers)
 [![Forks](https://img.shields.io/github/forks/bohd4nx/app-landing?style=flat&color=2f4bd8&label=Forks)](https://github.com/bohd4nx/app-landing/forks)
 [![License](https://img.shields.io/github/license/bohd4nx/app-landing?style=flat&color=2f4bd8)](LICENSE)
 
-100% vibe-coded mobile app landing page template — built with Next.js, React, and Tailwind CSS. Drop in your app's content, deploy, done.
+**[Live demo](https://landing.bohd4n.dev)** · **[Report a bug](https://github.com/bohd4nx/app-landing/issues)**
 
-**[Live Demo](https://landing.bohd4n.dev)** · **[Report Bug](https://github.com/bohd4nx/app-landing/issues)**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.webp">
+  <img src="docs/preview-light.webp" alt="Landing page preview" width="860">
+</picture>
 
 </div>
 
----
+## What you get
 
-## Features
+- Hero with store buttons, rating and a cropped phone screenshot
+- Swipeable screenshot gallery with a fullscreen viewer
+- Features, pricing, reviews and a collapsible FAQ
+- Privacy Policy and Terms of Service rendered from Markdown
+- Light and dark theme: follows the system, one button to override
+- SEO out of the box: metadata, JSON-LD, sitemap, robots, web manifest, generated social previews
+- English copy kept in message files, ready for more languages
+- Static export: host it anywhere
 
-- Split hero with App Store & Google Play buttons, rating, a spec line, and a cropped phone screenshot
-- Swipeable screenshot gallery with arrows and a fullscreen lightbox
-- Pricing tiers (Free / Pro / Teams) with highlighted card
-- Features, customer reviews with star ratings, and a collapsible FAQ
-- Responsive footer with Product, Legal, and Follow Us sections
-- Follows the system theme by default; a button switches light / dark and remembers the choice
-- Privacy Policy and Terms of Service pages rendered from Markdown
-- Full icon set (SVG, ICO, Apple touch, Android, maskable), web manifest, and a social preview image
-- Static export (`output: 'export'`) — deploy anywhere, no server needed
-- App Store metadata auto-fetch at build time (optional)
+## Quick start
 
----
-
-## Quick Start
-
-**Requires:** Node.js 20+, pnpm
+Requires Node.js 24+ and pnpm.
 
 ```bash
-git clone https://github.com/bohd4nx/app-landing.git
-cd app-landing
 pnpm install
-pnpm dev
+pnpm dev          # http://localhost:3000
 ```
-
-Open `http://localhost:3000` — live reload included.
 
 ```bash
-pnpm build   # static export → out/
-pnpm lint    # biome check --write
+cp .env.example .env
+pnpm build        # static site in out/
+pnpm typecheck
+pnpm lint
 ```
 
----
+## Make it yours
 
-## Configuration
+| What                                                | Where                                                               |
+| --------------------------------------------------- | ------------------------------------------------------------------- |
+| Name, tagline, description                          | `messages/en/site.json`                                             |
+| Features, pricing, reviews, FAQ                     | `messages/en/{features,pricing,reviews,faq}.json`                   |
+| Store links, rating, version, social, support email | `src/lib/config/site.ts`                                            |
+| Screenshots (first is the hero, 9:19.5)             | `public/assets/screenshots/`, listed in `site.ts`                   |
+| Legal text                                          | `content/en/*.md`, titles and dates in `messages/en/legal.json`     |
+| Public URL                                          | `SITE_URL` in `.env`, picked up automatically on Vercel and Netlify |
 
-Everything is in one file: **`src/config.ts`**
+Texts can use `{name}`, `{email}`, `{ios}` and `{android}`; they are filled from the config, so each fact lives in one place.
 
-```ts
-export const site = {
-  name: "Your App Name",
-  description: "...",
-  logo: "/favicon.svg",
-  storeLinks: { apple: "#", google: "#" },
-  rating: { score: 4.8, count: "1.2K" },
-  version: "1.0.0",
-  minimumOS: "13.0",
-  releaseDate: "Jan 10, 2026",
-  social: [...],
-}
+Icon names are react-icons names from the Fa, Fi and Ri packs (`FiStar`, `RiGithubFill`); for another pack, add it in `src/utils/icons.ts`.
+
+Optional pieces disappear on their own: set a store link to `""` to hide its button, `rating.count` to `0` to hide the rating (and the structured data), `social` to `[]` to hide the footer column, or leave a list in `messages` empty to drop its section. To remove a section completely, also delete it from `src/app/page.tsx` and `src/lib/config/nav.ts`.
+
+Set `STORE.fetchRealData` in `site.ts` to pull name, description, icon, rating and version from the App Store at build time. Set `appStoreAppId` first.
+
+### Rebrand
+
+1. Colors: `--accent` and `--accent-fg` in `src/app/globals.css`, and the same hex values in `src/lib/brand/colors.ts`
+2. Logo: `public/logo.svg` and `src/app/icon.svg`, plus the mark in `src/lib/brand/app-icon.tsx`
+3. Icon files: re-export `public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `src/app/favicon.ico` from the new logo
+4. Font: Geist via the `geist` package, set in `src/app/layout.tsx`
+
+The Apple icon and the social preview images are drawn from the code in `src/lib/brand/` at build time.
+
+Prices in `pricing.json` are free text. `SITE.currency` only feeds the structured data.
+
+## Structure
+
+```
+messages/<locale>/       every visible text, one file per section
+content/<locale>/        legal pages as Markdown
+src/app/                 routes, metadata files, icons, social previews
+src/components/
+  ui/                    building blocks: section, rating stars, store buttons
+  layout/                page chrome: footer, theme toggle, breadcrumbs, status page
+  landing/               hero, screenshots, features, pricing, reviews, faq
+  legal/                 legal page and its table of contents
+  seo/                   JSON-LD
+src/lib/
+  config/                site facts and navigation
+  app/                   merged app data, App Store lookup
+  content/               message lists, legal documents, placeholders
+  seo/                   metadata and structured data builders
+  brand/                 colors, app icon, social preview images
+src/utils/               icons, markdown, slugs, theme helpers
+src/i18n/                locales, request config, typed messages
 ```
 
-| Key                         | Description                                                                 |
-| --------------------------- | --------------------------------------------------------------------------- |
-| `site.name`                 | App name shown in header, footer, and tab title                             |
-| `site.logo`                 | Path to app icon shown on the page (SVG recommended)                        |
-| `site.storeLinks`           | Apple and Google Play deep links                                            |
-| `site.social`               | Social icons in footer — supports any `react-icons` icon                    |
-| `storeConfig.fetchRealData` | Set to `true` to pull live data from App Store at build time                |
-| `storeConfig.appStoreAppId` | Numeric App Store ID (from the app URL)                                     |
-| `features`                  | Feature cards array — title, description, icon                              |
-| `screenshots`               | Image paths, 9:19.5 ratio. The first is the hero, the rest fill the gallery |
-| `pricingTiers`              | Pricing cards — add `highlighted: true` for the featured tier               |
-| `reviews`                   | Customer testimonials with author and star rating                           |
-| `faqs`                      | FAQ items — question and answer                                             |
+## Languages
 
----
+English only for now, wired through `next-intl` without a locale in the URL. To add one: copy `messages/en` and `content/en` under the new code, add it to `LOCALES` and `OPEN_GRAPH_LOCALES` in `src/i18n/config.ts`, and move the routes under a `[locale]` segment. Canonical and `hreflang` links already read from `LOCALES`.
 
-## Branding
+## Deploy
 
-- **Accent color:** change `--accent` and `--accent-fg` (light and dark) in `src/app/globals.css`
-- **Icons:** replace `public/logo.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, and `og.png`
-- **Fonts:** Geist Sans and Geist Mono via the `geist` package
-
----
-
-## Legal Pages
-
-Edit the Markdown files directly — they auto-render on the page:
-
-- **Privacy Policy:** `src/app/privacy-policy/privacy.md`
-- **Terms of Service:** `src/app/terms-of-service/terms.md`
-
----
+`pnpm build` writes a static site to `out/`. Set `SITE_URL` to the final origin before building; Vercel and Netlify need no setting. A static export cannot send HTTP headers, so add security headers (CSP, HSTS) at your host.
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT, see [LICENSE](LICENSE).
