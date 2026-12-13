@@ -1,56 +1,36 @@
-import AppHero from "@/components/AppHero";
-import FAQ from "@/components/FAQ";
-import Features from "@/components/Features";
-import Pricing from "@/components/Pricing";
-import Reviews from "@/components/Reviews";
-import Screenshots from "@/components/Screenshots";
+import { Faq } from "@/components/landing/faq";
+import { Features } from "@/components/landing/features";
+import { Hero } from "@/components/landing/hero";
+import { Pricing } from "@/components/landing/pricing";
+import { Reviews } from "@/components/landing/reviews";
+import { Screenshots } from "@/components/landing/screenshots";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getAppInfo } from "@/lib/app";
+import { getFaqEntries } from "@/lib/content";
 import {
-	faqs,
-	features,
-	pricingTiers,
-	reviews,
-	screenshots,
-	site,
-} from "@/config";
-import { fetchStoreData } from "@/fetchStoreData";
+	faqPageJsonLd,
+	homeMetadata,
+	softwareApplicationJsonLd,
+	websiteJsonLd,
+} from "@/lib/seo";
+
+export const generateMetadata = homeMetadata;
 
 export default async function HomePage() {
-	const storeData = await fetchStoreData();
-
-	const app = {
-		name: storeData.name ?? site.name,
-		description: storeData.description ?? site.description,
-		logo: storeData.logo ?? site.logo,
-		storeLinks: storeData.storeLinks ?? site.storeLinks,
-		rating: storeData.rating ?? site.rating,
-		ageRating: storeData.ageRating ?? site.ageRating,
-		version: storeData.version ?? site.version,
-		minimumOS: storeData.minimumOS ?? site.minimumOS,
-		releaseDate: storeData.releaseDate ?? site.releaseDate,
-		screenshots: storeData.screenshots ?? screenshots,
-	};
-
+	const [app, faq] = await Promise.all([getAppInfo(), getFaqEntries()]);
 	const [heroScreenshot, ...gallery] = app.screenshots;
 
 	return (
-		<main className="px-5 md:px-8">
-			<AppHero
-				title={app.name}
-				description={app.description}
-				logo={app.logo}
-				storeLinks={app.storeLinks}
-				rating={app.rating}
-				ageRating={app.ageRating}
-				version={app.version}
-				minimumOS={app.minimumOS}
-				releaseDate={app.releaseDate}
-				screenshot={heroScreenshot}
-			/>
-			<Screenshots images={gallery} />
-			<Features items={features} />
-			<Pricing tiers={pricingTiers} />
-			<Reviews items={reviews} />
-			<FAQ items={faqs} />
+		<main id="main" className="px-5 md:px-8">
+			<JsonLd data={websiteJsonLd(app)} />
+			<JsonLd data={softwareApplicationJsonLd(app)} />
+			<JsonLd data={faqPageJsonLd(faq)} />
+			<Hero app={app} screenshot={heroScreenshot} />
+			{gallery.length > 0 && <Screenshots images={gallery} />}
+			<Features />
+			<Pricing />
+			<Reviews />
+			<Faq />
 		</main>
 	);
 }

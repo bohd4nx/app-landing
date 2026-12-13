@@ -1,30 +1,23 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { FiArrowLeft } from "react-icons/fi";
+import { StatusPage } from "@/components/layout/status-page";
+import { notFoundMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-	title: "Page not found",
-	description: "This page doesn't exist or has been moved.",
-};
+export const generateMetadata = notFoundMetadata;
 
-export default function NotFound() {
+export default async function NotFound() {
+	const t = await getTranslations("layout.notFound");
+
 	return (
-		<main className="flex min-h-[calc(100svh-320px)] flex-col items-center justify-center text-center px-5 py-16 md:px-8">
-			<p className="meta mb-4">404</p>
-			<h1 className="mb-4 text-5xl font-medium tracking-[-0.035em] text-ink sm:text-6xl">
-				Page not found
-			</h1>
-			<p className="mb-8 max-w-sm text-base leading-relaxed text-ink-2">
-				This page doesn't exist or the link is broken. Check the URL or head
-				back home.
-			</p>
+		<StatusPage code={t("code")} title={t("title")} body={t("body")}>
 			<Link
 				href="/"
-				className="inline-flex h-11 items-center gap-2 rounded-control bg-accent px-5 text-sm font-medium text-accent-fg transition-opacity duration-150 hover:opacity-90"
+				className="btn-accent inline-flex h-11 items-center gap-2 px-5 text-sm font-medium"
 			>
 				<FiArrowLeft className="h-4 w-4" strokeWidth={1.5} />
-				Back to home
+				{t("back")}
 			</Link>
-		</main>
+		</StatusPage>
 	);
 }
