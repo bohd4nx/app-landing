@@ -3,7 +3,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Change --accent / --accent-fg to rebrand the whole template. */
 :root {
 	--bg: #f7f6f3;
 	--surface: #ffffff;
@@ -68,6 +67,10 @@
 @layer components {
 	.card {
 		@apply rounded-card border border-line bg-surface;
+	}
+
+	.btn-accent {
+		@apply rounded-control bg-accent text-accent-fg transition-opacity duration-150 hover:opacity-90 active:opacity-80;
 	}
 
 	.control {
