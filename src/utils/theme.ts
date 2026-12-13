@@ -2,7 +2,7 @@ export type Theme = "light" | "dark";
 
 const KEY = "theme";
 
-export const isTheme = (value: string | null): value is Theme =>
+const isTheme = (value: string | null): value is Theme =>
 	value === "light" || value === "dark";
 
 export const getSystemTheme = (): Theme =>

@@ -5,21 +5,12 @@ node_modules/
 .next/
 out/
 next-env.d.ts
+*.tsbuildinfo
 
 # Environment & Secrets
 .env
 .env.*
 !.env.example
-
-# Build output
-dist/
-build/
-
-# Cache
-.cache/
-*.cache
-.turbo/
-.eslintcache
 
 # Logs
 logs/
@@ -34,4 +25,3 @@ Thumbs.db
 # IDE
 .idea/
 .vscode/
-*.tsbuildinfo
