@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { SafeImage } from "@/components/ui/safe-image";
 import { SocialLinks } from "@/components/ui/social-links";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import { getAppInfo } from "@/lib/app";
@@ -15,7 +16,7 @@ export async function SiteFooter() {
 			<div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-x-12">
 				<div className="col-span-2 flex flex-col gap-5 md:col-span-1">
 					<Link href="/" className="flex items-center gap-3">
-						<img
+						<SafeImage
 							src={app.logo}
 							alt={t("footer.logoAlt", { name: app.name })}
 							width={40}

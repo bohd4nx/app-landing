@@ -42,7 +42,12 @@ export async function renderOgImage({
 	screenshot,
 }: OgProps) {
 	const [regular, medium] = await loadOgFonts();
-	const phone = screenshot ? await toPngDataUri(screenshot) : null;
+	const phone = screenshot
+		? await toPngDataUri(screenshot).catch((error) => {
+				console.error(`OG screenshot skipped: ${screenshot}`, error);
+				return null;
+			})
+		: null;
 
 	return new ImageResponse(
 		<div

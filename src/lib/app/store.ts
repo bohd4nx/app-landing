@@ -7,7 +7,9 @@ export type StoreInfo = Partial<Omit<AppInfo, "tagline" | "screenshots">>;
 async function lookupAppleApp(appId: number) {
 	const res = await fetch(
 		`https://itunes.apple.com/lookup?id=${appId}&country=us&entity=software`,
+		{ signal: AbortSignal.timeout(10_000) },
 	);
+	if (!res.ok) throw new Error(`iTunes lookup answered ${res.status}`);
 	const json = await res.json();
 	return json.results?.[0];
 }

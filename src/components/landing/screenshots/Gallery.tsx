@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { SafeImage } from "@/components/ui/safe-image";
 import { Section } from "@/components/ui/section";
 
 interface GalleryProps {
@@ -81,7 +82,7 @@ export function Gallery({ images, onOpen }: GalleryProps) {
 							aria-label={t("open", { n: index + 1 })}
 							className="shrink-0 snap-start rounded-card transition-opacity duration-150 hover:opacity-85"
 						>
-							<img
+							<SafeImage
 								src={src}
 								alt={t("alt", { n: index + 1 })}
 								width={540}

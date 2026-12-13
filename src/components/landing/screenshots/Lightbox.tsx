@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
+import { swapToPlaceholder } from "@/components/ui/safe-image";
 
 interface LightboxProps {
 	images: string[];
@@ -135,6 +136,7 @@ export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 							src={images[index]}
 							alt={t("alt", { n: index + 1 })}
 							onClick={(e) => e.stopPropagation()}
+							onError={(e) => swapToPlaceholder(e.currentTarget)}
 							className="max-h-[95vh] max-w-[95vw] rounded-card object-contain md:max-h-[90vh] md:max-w-[85vw]"
 						/>
 					</AnimatePresence>

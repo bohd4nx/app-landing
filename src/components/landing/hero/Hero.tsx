@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { RatingStars } from "@/components/ui/rating-stars";
+import { SafeImage } from "@/components/ui/safe-image";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import type { AppInfo } from "@/lib/app";
 import { SpecLine } from "./SpecLine";
@@ -23,7 +24,7 @@ export async function Hero({ app, screenshot }: HeroProps) {
 			className="grid min-h-svh items-center gap-12 pb-0 pt-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:py-0 xl:gap-24"
 		>
 			<div className="flex flex-col items-start lg:py-24">
-				<img
+				<SafeImage
 					src={app.logo}
 					alt={t("iconAlt", { name: app.name })}
 					width={56}
@@ -89,7 +90,7 @@ export async function Hero({ app, screenshot }: HeroProps) {
 				>
 					<div className="w-64 rounded-t-[2.75rem] border border-b-0 border-line bg-ink p-2 pb-0 sm:w-72 lg:w-80 xl:w-96">
 						<div className="aspect-[9/14] overflow-hidden rounded-t-[2.25rem]">
-							<img
+							<SafeImage
 								src={screenshot}
 								alt={t("screenshotAlt", { name: app.name })}
 								width={540}
