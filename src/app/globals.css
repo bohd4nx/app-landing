@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -140,6 +139,8 @@ html.dark  { color-scheme: dark; }
 
 .prose ul,
 .prose ol { margin: 1.25rem 0; padding-left: 1.5rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
 
 .prose li { margin: 0.5rem 0; padding-left: 0.25rem; font-size: 0.9375rem; }
 .prose li::marker { color: var(--ink-3); }

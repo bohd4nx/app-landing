@@ -1,8 +1,8 @@
 {
 	"name": "app-landing",
-	"version": "2026.3.0",
+	"version": "2026.12.0",
 	"private": true,
-	"description": "Landing page template for a mobile app. Next.js, Tailwind CSS.",
+	"description": "Static landing page template for a mobile app: Next.js, Tailwind CSS, next-intl, built-in SEO and legal pages.",
 	"author": "Bohdan <https://bohd4n.dev>",
 	"license": "MIT",
 	"packageManager": "pnpm@12.29.0",
@@ -18,10 +18,9 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@tailwindcss/typography": "^0.5.20",
-		"framer-motion": "^15.0.2",
 		"geist": "^1.10.0",
 		"marked": "^18.4.1",
+		"motion": "^15.0.2",
 		"next": "^16.5.1",
 		"next-intl": "^4.17.2",
 		"react": "^19.3.1",
@@ -36,7 +35,7 @@
 		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
-		"postcss": "^8.5.34",
+		"postcss": "^8.5.35",
 		"sharp": "^0.35.6",
 		"typescript": "7.0.2"
 	}
