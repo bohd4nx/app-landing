@@ -28,6 +28,7 @@ Landing page template for a mobile app. Next.js, Tailwind CSS, static export.
 - Light and dark theme: follows the system, one button to override
 - SEO out of the box: metadata, JSON-LD, sitemap, robots, web manifest, generated social previews
 - English copy kept in message files, ready for more languages
+- Missing images fall back to a placeholder, and errors go to the console
 - Static export: host it anywhere
 
 ## Quick start
@@ -43,8 +44,10 @@ pnpm dev          # http://localhost:3000
 cp .env.example .env
 pnpm build        # static site in out/
 pnpm typecheck
-pnpm lint
+pnpm lint          # biome, fixes in place
 ```
+
+CI runs the same checks and the build on every pull request.
 
 ## Make it yours
 
@@ -74,6 +77,8 @@ Set `STORE.fetchRealData` in `site.ts` to pull name, description, icon, rating a
 
 The Apple icon and the social preview images are drawn from the code in `src/lib/brand/` at build time.
 
+A screenshot, logo or store icon that is missing or points to a wrong path is swapped for `public/placeholder.svg` and logged with `console.error`; replace that file to restyle it.
+
 Prices in `pricing.json` are free text. `SITE.currency` only feeds the structured data.
 
 ## Structure
@@ -83,7 +88,7 @@ messages/<locale>/       every visible text, one file per section
 content/<locale>/        legal pages as Markdown
 src/app/                 routes, metadata files, icons, social previews
 src/components/
-  ui/                    building blocks: section, rating stars, store buttons
+  ui/                    building blocks: section, rating stars, store buttons, safe image
   layout/                page chrome: footer, theme toggle, breadcrumbs, status page
   landing/               hero, screenshots, features, pricing, reviews, faq
   legal/                 legal page and its table of contents
