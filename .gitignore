@@ -1,27 +1,31 @@
-# Dependencies
-node_modules/
-
-# Next.js
-.next/
-out/
-next-env.d.ts
-*.tsbuildinfo
-
-# Environment & Secrets
+# Secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
 
 # Logs
-logs/
-*.log*
+*.log
 
-# macOS
+# Editors and local files
 .DS_Store
-
-# Windows
-Thumbs.db
-
-# IDE
 .idea/
 .vscode/
+.claude/
+.playwright-mcp/
+SERVER.md
+SERVERS.md
+
+# Project
+next-env.d.ts
+logs/
+*.log*
