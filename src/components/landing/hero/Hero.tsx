@@ -21,7 +21,7 @@ export async function Hero({ app, screenshot }: HeroProps) {
 	return (
 		<section
 			aria-labelledby="hero-title"
-			className="grid min-h-svh items-center gap-12 pb-0 pt-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:py-0 xl:gap-24"
+			className="grid items-center gap-12 pt-5 md:pt-6 lg:min-h-svh lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:pt-0 xl:gap-24"
 		>
 			<div className="flex flex-col items-start lg:py-24">
 				<SafeImage
@@ -88,7 +88,7 @@ export async function Hero({ app, screenshot }: HeroProps) {
 					style={staggerStyle(3)}
 					className="rise flex justify-center self-stretch lg:items-end lg:justify-end"
 				>
-					<div className="w-64 rounded-t-[2.75rem] border border-b-0 border-line bg-ink p-2 pb-0 sm:w-72 lg:w-80 xl:w-96">
+					<div className="w-64 rounded-t-[2.75rem] border border-b-0 border-line bg-[#1c1b19] p-2 pb-0 dark:border-ink/20 sm:w-72 lg:w-80 xl:w-96">
 						<div className="aspect-[9/14] overflow-hidden rounded-t-[2.25rem]">
 							<SafeImage
 								src={screenshot}

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { swapToPlaceholder } from "@/components/ui/safe-image";
 
@@ -58,6 +58,14 @@ export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 	const [index, setIndex] = useState(0);
 	const [direction, setDirection] = useState(0);
 	const isOpen = openAt !== null;
+	const opener = useRef<HTMLElement | null>(null);
+
+	// showModal traps focus and makes the page behind inert.
+	const openModal = useCallback((dialog: HTMLDialogElement | null) => {
+		if (!dialog || dialog.open) return;
+		opener.current = document.activeElement as HTMLElement | null;
+		dialog.showModal();
+	}, []);
 
 	useEffect(() => {
 		if (openAt !== null) setIndex(openAt);
@@ -83,22 +91,28 @@ export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 		const handleKeyDown = (e: KeyboardEvent) => {
 			if (e.key === "ArrowLeft") changeImage(-1);
 			else if (e.key === "ArrowRight") changeImage(1);
-			else if (e.key === "Escape") onClose();
 		};
 		document.addEventListener("keydown", handleKeyDown);
 		return () => document.removeEventListener("keydown", handleKeyDown);
-	}, [changeImage, isOpen, onClose]);
+	}, [changeImage, isOpen]);
 
 	return (
-		<AnimatePresence>
+		<AnimatePresence onExitComplete={() => opener.current?.focus()}>
 			{isOpen && (
-				<motion.div
+				<motion.dialog
+					ref={openModal}
+					aria-label={t("lightbox.label")}
+					onCancel={(e) => {
+						e.preventDefault();
+						onClose();
+					}}
+					onClose={onClose}
 					initial={{ opacity: 0 }}
 					animate={{ opacity: 1 }}
 					exit={{ opacity: 0 }}
 					transition={{ duration: 0.2 }}
 					onClick={onClose}
-					className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90"
+					className="fixed inset-0 flex h-full max-h-none w-full max-w-none items-center justify-center bg-bg/90 text-ink backdrop:bg-transparent"
 				>
 					<NavButton
 						label={t("lightbox.close")}
@@ -158,7 +172,7 @@ export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 							/>
 						))}
 					</div>
-				</motion.div>
+				</motion.dialog>
 			)}
 		</AnimatePresence>
 	);
