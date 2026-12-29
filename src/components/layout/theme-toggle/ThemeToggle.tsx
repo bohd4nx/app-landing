@@ -24,7 +24,10 @@ export function ThemeToggle() {
 		if (saved) return;
 
 		const mq = window.matchMedia("(prefers-color-scheme: dark)");
-		const syncWithSystem = () => setTheme(applyTheme(getSystemTheme()));
+		const syncWithSystem = () => {
+			if (readSavedTheme()) return;
+			setTheme(applyTheme(getSystemTheme()));
+		};
 		mq.addEventListener("change", syncWithSystem);
 		return () => mq.removeEventListener("change", syncWithSystem);
 	}, []);
