@@ -53,7 +53,7 @@ export default async function RootLayout({
 				<NextIntlClientProvider locale={locale} messages={clientMessages}>
 					<SkipLink />
 					<div className="relative mx-auto max-w-[1440px]">
-						<div className="absolute right-5 top-5 z-10 md:right-8 md:top-6">
+						<div className="absolute right-5 top-7 z-10 md:right-8 md:top-8 lg:top-6">
 							<ThemeToggle />
 						</div>
 						{children}
