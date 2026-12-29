@@ -5,6 +5,7 @@
 	"open": "Open screenshot {n}",
 	"alt": "Screenshot {n}",
 	"lightbox": {
+		"label": "Screenshot viewer",
 		"close": "Close",
 		"previous": "Previous image",
 		"next": "Next image",
