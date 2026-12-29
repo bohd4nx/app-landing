@@ -5,7 +5,7 @@
 	"description": "Static landing page template for a mobile app: Next.js, Tailwind CSS, next-intl, built-in SEO and legal pages.",
 	"author": "Bohdan <https://bohd4n.dev>",
 	"license": "MIT",
-	"packageManager": "pnpm@12.29.0",
+	"packageManager": "pnpm@12.31.0",
 	"engines": {
 		"node": ">=24.0.0"
 	},
@@ -19,10 +19,10 @@
 	},
 	"dependencies": {
 		"geist": "^1.10.0",
-		"marked": "^18.4.1",
-		"motion": "^15.0.2",
-		"next": "^16.5.1",
-		"next-intl": "^4.17.2",
+		"marked": "^18.4.4",
+		"motion": "^15.0.3",
+		"next": "^16.5.3",
+		"next-intl": "^4.17.5",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-icons": "^5.7.0",
@@ -30,13 +30,13 @@
 		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
+		"@biomejs/biome": "2.6.12",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@types/node": "^26.6.12",
-		"@types/react": "^19.3.3",
+		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"postcss": "^8.5.35",
 		"sharp": "^0.35.6",
-		"typescript": "7.0.2"
+		"typescript": "7.1.2"
 	}
 }
