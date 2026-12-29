@@ -1,5 +1,5 @@
 import "server-only";
-import { STORE } from "@/lib/config/site";
+import { SITE, STORE } from "@/lib/config/site";
 import type { AppInfo } from "./app-info";
 
 export type StoreInfo = Partial<Omit<AppInfo, "tagline" | "screenshots">>;
@@ -15,10 +15,8 @@ async function lookupAppleApp(appId: number) {
 }
 
 function truncateSentences(description: string): string {
-	const sentences = description.match(/[^.!?]+[.!?]+/g) ?? [];
-	return sentences.length <= 2
-		? description
-		: sentences.slice(0, 2).join(" ").trim();
+	const sentences = description.split(/(?<=[.!?])\s+/);
+	return sentences.length <= 2 ? description : sentences.slice(0, 2).join(" ");
 }
 
 export async function fetchStoreInfo(): Promise<StoreInfo> {
@@ -44,7 +42,10 @@ export async function fetchStoreInfo(): Promise<StoreInfo> {
 			version: data.version,
 			minimumOS: data.minimumOsVersion,
 			releaseDate: data.currentVersionReleaseDate,
-			storeLinks: { apple: data.trackViewUrl || "", google: "" },
+			storeLinks: {
+				apple: data.trackViewUrl || SITE.storeLinks.apple,
+				google: SITE.storeLinks.google,
+			},
 		};
 	} catch (error) {
 		console.error("Error fetching store data:", error);
