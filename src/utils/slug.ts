@@ -2,5 +2,5 @@
 export const slugify = (text: string) =>
 	text
 		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
 		.replace(/(^-|-$)/g, "");
